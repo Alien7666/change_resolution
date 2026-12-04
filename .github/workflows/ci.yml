@@ -30,7 +30,7 @@ jobs:
         # go-version-file reads the `go` directive from go.mod, so CI can never
         # drift away from the toolchain the module declares. cache: true keeps
         # the module cache and build cache warm between runs.
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: true
