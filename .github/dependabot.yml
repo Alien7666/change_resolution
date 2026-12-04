@@ -1,0 +1,37 @@
+# Dependabot 每週檢查依賴新版本並開 PR；PR 會在 windows-latest 跑 CI（build／vet／test），由人合併。
+# 這個 repo 沒有部署，只有推 v* tag 才會發佈 Release，Dependabot 本身不會發佈任何東西。
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      gomod-minor-and-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
