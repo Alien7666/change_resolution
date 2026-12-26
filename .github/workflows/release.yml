@@ -65,7 +65,7 @@ jobs:
       - name: Publish the GitHub Release
         # Only a tag push publishes; a manual dry run stops at the step above.
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           files: |
             dist/ResolutionTray.exe
